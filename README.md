@@ -1,43 +1,56 @@
 # Workforce Analytics API
 
-A secure and modular RESTful API built using Flask and PostgreSQL to manage employee information, analyze workforce data, and implement enterprise-oriented authentication and data security mechanisms.
+**A secure, modular RESTful API built with Flask and PostgreSQL for employee management, workforce analytics, and enterprise-oriented data security.**
+
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![Flask](https://img.shields.io/badge/Flask-3.x-black)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-blue)
+![SQLAlchemy](https://img.shields.io/badge/ORM-SQLAlchemy-red)
+![JWT](https://img.shields.io/badge/Auth-JWT-orange)
+![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
+
+---
 
 ## Overview
 
-The Workforce Analytics API is a backend application designed to manage organizational workforce data and provide analytical insights through RESTful endpoints.
+Workforce Analytics API is a backend application designed to manage employee information, handle organizational data, and generate workforce-related analytical insights.
 
-The project combines employee management, relational database operations, workforce analytics, and secure authentication in a modular architecture.
+The application uses Flask for REST API development and PostgreSQL for relational data storage. It follows a modular monolithic architecture with separate layers for API routes, business logic, database models, and configuration.
+
+The project also implements authentication and security mechanisms, including JWT-based authentication using RS256, password hashing, AES-GCM encryption, and HMAC-based integrity verification.
 
 ## Key Features
 
-### Employee Management
-- Create, retrieve, update, and delete employee records
-- Manage employee information using RESTful APIs
-- Support pagination for efficient data retrieval
-- Organize employees through relational database models
+### 1. Employee Management
+- Create employee records.
+- Retrieve employee information.
+- Update employee details.
+- Delete employee records.
+- Filter and paginate employee data.
 
-### Workforce Analytics
-- Department-wise employee analysis
-- Employee salary and workforce data aggregation
-- Data retrieval using PostgreSQL queries
-- Structured analytical responses in JSON format
+### 2. Workforce Analytics
+- Department-wise employee analysis.
+- Employee salary analysis.
+- Workforce data aggregation.
+- Structured JSON responses.
+- PostgreSQL-based analytical queries.
 
-### Authentication and Security
-- Secure user registration and login
-- Password hashing
-- JWT-based authentication
-- RS256 asymmetric digital signatures
-- Public-key-based JWT signature verification
-- Protected API endpoints
-- Employee data encryption using AES-GCM
-- HMAC-based data integrity protection
+### 3. Authentication and Security
+- User registration and login.
+- Secure password hashing.
+- JWT-based authentication.
+- RS256 asymmetric digital signatures.
+- JWT signature and expiration validation.
+- Protected API endpoints.
+- AES-GCM employee data encryption.
+- HMAC-based data integrity verification.
 
-### Database Management
-- PostgreSQL integration
-- SQLAlchemy ORM
-- Flask-Migrate database migrations
-- Relational database models
-- Database schema version management
+### 4. Database Management
+- PostgreSQL integration.
+- SQLAlchemy ORM.
+- Flask-Migrate database migrations.
+- Relational database models.
+- Foreign key relationships.
 
 ## Technology Stack
 
@@ -46,18 +59,81 @@ The project combines employee management, relational database operations, workfo
 | Python | Backend programming |
 | Flask | REST API framework |
 | PostgreSQL | Relational database |
-| SQLAlchemy | Object-relational mapping |
+| SQLAlchemy | Object Relational Mapping |
 | Flask-Migrate | Database migrations |
-| JWT | Token-based authentication |
-| RS256 | Digital signature algorithm |
+| PyJWT | JWT generation and validation |
+| RS256 | Asymmetric digital signatures |
+| Werkzeug | Password hashing |
 | AES-GCM | Data encryption |
 | HMAC | Data integrity verification |
 | Postman | API testing |
 | python-dotenv | Environment configuration |
 
-## Project Architecture
+## System Architecture
 
-The application follows a modular architecture that separates routing, business logic, database configuration, and data models.
+The application follows a **Modular Monolithic Architecture with Layered Separation of Responsibilities**.
+
+This architecture separates request handling, business logic, data access, and database management into independent modules.
+
+### Architecture Diagram
+
+```text
+              +----------------------+
+              |     Client Layer     |
+              |   Postman / Frontend |
+              +----------+-----------+
+                         |
+                    HTTP Request
+                         |
+                         v
+              +----------------------+
+              |      Route Layer     |
+              |  Flask REST Endpoints|
+              |  Authentication      |
+              +----------+-----------+
+                         |
+                         v
+              +----------------------+
+              |     Service Layer    |
+              |     Business Logic   |
+              | CRUD / Analytics     |
+              +----------+-----------+
+                         |
+                         v
+              +----------------------+
+              |   Data Access Layer  |
+              |    SQLAlchemy ORM    |
+              | Models / Queries     |
+              +----------+-----------+
+                         |
+                         v
+              +----------------------+
+              |    Database Layer    |
+              |      PostgreSQL      |
+              | Employees / Users    |
+              | Departments / Reviews|
+              +----------------------+
+```
+
+### Architecture Layers
+
+| Layer | Responsibility |
+|---|---|
+| Client Layer | Sends API requests and receives responses |
+| Route Layer | Handles API endpoints, authentication, and request processing |
+| Service Layer | Implements business logic and analytical operations |
+| Data Access Layer | Manages ORM models, queries, and relationships |
+| Database Layer | Stores and manages relational data |
+
+### Architectural Benefits
+- Separation of concerns.
+- Improved maintainability.
+- Reusable business logic.
+- Easier testing and debugging.
+- Modular code organization.
+- Better security management.
+
+## Project Structure
 
 ```text
 workforce-analytics-api/
@@ -68,6 +144,7 @@ workforce-analytics-api/
 │   ├── database.py
 │   │
 │   ├── models/
+│   │   ├── __init__.py
 │   │   ├── employee.py
 │   │   ├── department.py
 │   │   └── performance.py
@@ -84,6 +161,7 @@ workforce-analytics-api/
 ├── tests/
 │   └── test_api.py
 │
+├── migrations/
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -91,36 +169,51 @@ workforce-analytics-api/
 └── README.md
 ```
 
-The structure may evolve as additional authentication, security, and testing modules are introduced.
+*Note: Update this tree to match your actual repository, including any authentication, encryption, or security modules.*
 
 ## Authentication Workflow
 
-1. A user registers with their credentials.
-2. The password is hashed before being stored in PostgreSQL.
-3. The user submits login credentials.
-4. The server verifies the password.
-5. The server generates an RS256-signed JWT using a private key.
-6. The client sends the JWT in the Authorization header.
-7. The server verifies the signature using the public key.
-8. Authorized requests can access protected resources.
+The API uses JWT-based authentication with RS256 digital signatures.
+
+### Authentication Process
+
+1. User submits registration details.
+2. Password is hashed before database storage.
+3. User submits login credentials.
+4. Flask verifies the credentials.
+5. The server generates a JWT using the RS256 private key.
+6. The client receives the access token.
+7. The client sends the token with protected API requests.
+8. The server validates the token using the RS256 public key.
+9. Authorized requests can access protected resources.
+
+### Authentication Flow
 
 ```text
-User Login
-    │
-    ▼
-Verify Credentials
-    │
-    ▼
-Generate RS256 JWT
-    │
-    ▼
-Send Bearer Token
-    │
-    ▼
-Validate Signature and Expiration
-    │
-    ▼
-Access Protected API
+        User Login
+             |
+             v
+     Verify Credentials
+             |
+             v
+       Generate JWT
+        (RS256)
+             |
+             v
+       Return Token
+             |
+             v
+     Client Sends Token
+             |
+             v
+      JWT Validation
+      (Public Key)
+             |
+             v
+      Protected API
+             |
+             v
+       JSON Response
 ```
 
 ### Example Authorization Header
@@ -129,65 +222,103 @@ Access Protected API
 Authorization: Bearer <access_token>
 ```
 
+**Security Note:** JWT signatures ensure token integrity but do not encrypt the token payload. Sensitive information should never be stored in JWT claims.
+
+## Database Design
+
+The application uses PostgreSQL as its relational database.
+
+Core entities include:
+
+- Employees
+- Departments
+- Users
+- Performance Reviews
+
+SQLAlchemy ORM manages database models and relationships, while Flask-Migrate manages database schema changes.
+
 ## Getting Started
 
-### 1. Clone the repository
+### Prerequisites
+
+Install the following:
+
+- Python 3.12 or later.
+- PostgreSQL.
+- Git.
+- Postman.
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/<your-username>/workforce-analytics-api.git
 cd workforce-analytics-api
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the virtual environment
+### 3. Activate Virtual Environment
 
-Windows PowerShell:
+**Windows PowerShell**
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-Linux/macOS:
+**Linux / macOS**
 
 ```bash
 source venv/bin/activate
 ```
 
-### 4. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+### 5. Configure Environment Variables
 
 Create a `.env` file using `.env.example` as a reference.
 
+Example:
+
 ```env
 DATABASE_URL=postgresql://username:password@localhost:5432/workforce_db
-SECRET_KEY=replace_with_a_secure_secret
+SECRET_KEY=your_secret_key
 ```
 
-Use your local database credentials and configure the additional encryption and JWT settings required by your implementation. Never commit real credentials or private keys.
+Configure all additional JWT and encryption settings required by the application.
 
-### 6. Configure the database
+Never commit actual credentials, signing keys, or encryption keys.
+
+### 6. Configure PostgreSQL
+
+Create the application database:
+
+```sql
+CREATE DATABASE workforce_db;
+```
+
+Update the database connection string in your `.env` file.
+
+### 7. Run Database Migrations
 
 ```bash
 flask db upgrade
 ```
 
-### 7. Run the application
+### 8. Start the Flask Application
 
 ```bash
 python run.py
 ```
 
-The API runs locally at:
+The application will be available at:
 
 ```text
 http://127.0.0.1:5000
@@ -195,87 +326,101 @@ http://127.0.0.1:5000
 
 ## API Testing
 
-API endpoints can be tested using Postman.
+Postman is used to test API endpoints and verify HTTP responses.
 
-For protected endpoints:
+### Example: Retrieve Employees
 
-1. Authenticate using the login endpoint.
-2. Copy the generated access token.
-3. Select Bearer Token authorization in Postman.
-4. Send the request with the access token.
-5. Verify the response and HTTP status code.
-
-### Example Protected Endpoint
+**Request**
 
 ```http
 GET /api/employees
 ```
 
-Authorization:
+**Authorization**
 
 ```http
-Bearer <access_token>
+Authorization: Bearer <access_token>
 ```
 
-Expected successful response:
+**Expected successful response**
 
 ```http
 200 OK
 ```
 
+The API returns employee records in JSON format.
+
 ### Common HTTP Status Codes
 
-| Status code | Description |
+| Status Code | Description |
 |---|---|
 | 200 | Successful request |
 | 201 | Resource created |
 | 400 | Invalid request |
-| 401 | Missing, invalid, or expired authentication |
-| 403 | Insufficient permissions |
+| 401 | Unauthorized |
+| 403 | Forbidden |
 | 404 | Resource not found |
 | 500 | Internal server error |
 
+## Database Migrations
+
+Flask-Migrate is used to manage database schema changes.
+
+Common commands:
+
+```bash
+flask db init
+flask db migrate -m "Initial migration"
+flask db upgrade
+```
+
 ## Security Considerations
 
-- Passwords are hashed before database storage.
-- JWTs are signed using the RS256 algorithm.
-- Private signing keys are not exposed to clients.
+- Passwords are stored as secure hashes.
+- JWTs are digitally signed using RS256.
+- Private signing keys are kept confidential.
 - Token expiration is validated.
-- Sensitive configuration is stored using environment variables.
-- Confidential employee information must not be included in public repositories.
-- HTTPS is required for secure production deployment.
-
-JWT signing protects token integrity but does not encrypt its payload.
+- Sensitive configuration is managed through environment variables.
+- Employee data encryption uses AES-GCM.
+- HMAC is used for data integrity verification.
+- Production deployment should use HTTPS.
 
 ## Future Enhancements
 
-- Role-Based Access Control (RBAC)
-- Advanced workforce analytics
-- Employee performance trend analysis
-- Workforce dashboards
-- Automated testing using pytest
-- Docker containerization
-- CI/CD using GitHub Actions
-- Production deployment
-- Refresh token management
+- Role-Based Access Control (RBAC).
+- Advanced workforce analytics.
+- Employee performance trend analysis.
+- Automated API testing using pytest.
+- Docker containerization.
+- CI/CD using GitHub Actions.
+- Production deployment.
+- Refresh token management.
+- API rate limiting.
 
 ## Project Status
 
-Actively under development.
+**Actively under development.**
 
-## Learning Objectives
+## Learning Outcomes
 
-This project demonstrates practical experience in:
+This project demonstrates practical implementation and understanding of:
 
-- REST API design
-- Flask backend development
-- PostgreSQL database management
-- Object-relational mapping
-- Authentication and authorization
-- Cryptographic security
-- Modular software architecture
-- API testing and debugging
+- Python backend development.
+- RESTful API design.
+- Flask application architecture.
+- PostgreSQL and SQL.
+- SQLAlchemy ORM.
+- Database migrations.
+- JWT authentication.
+- RS256 digital signatures.
+- Password hashing.
+- Data encryption and integrity.
+- API testing using Postman.
 
 ## Author
 
 Developed as a practical backend engineering and workforce analytics project.
+
+---
+
+*This project is intended for educational and portfolio demonstration purposes. Do not publish proprietary company code, confidential employee data, or internal credentials.*
