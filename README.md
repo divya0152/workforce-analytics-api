@@ -416,6 +416,17 @@ This project demonstrates practical implementation and understanding of:
 - Password hashing.
 - Data encryption and integrity.
 - API testing using Postman.
+----------------------------
+## API Documentation
+
+The Workforce Analytics API includes 13 registered API operations covering
+employee management, advanced employee queries, salary analytics,
+department analytics, and performance ranking.
+
+- [API Catalog and Route Reference](docs/Workforce_Analytics_API_Catalog.pdf)
+
+The catalog includes HTTP methods, endpoints, operation purposes,
+verification status, and upcoming API development.
 
 ## Author
 
